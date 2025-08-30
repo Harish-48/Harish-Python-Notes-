@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Trainer - Comments & Indentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style: none;
+        }
+        
+        .topic-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-content li:before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Detail View */
+        .detail-view {
+            display: block;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-view.active {
+            display: block;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .back-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            position: relative;
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 0.5rem 0 1.5rem 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            border-left: 4px solid var(--accent);
+            white-space: pre-wrap;
+        }
+        
+        .code-example.correct {
+            border-left: 4px solid var(--success);
+        }
+        
+        .code-example.incorrect {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-function {
+            color: #e6db74;
+        }
+        
+        .code-string {
+            color: #a6e22e;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-number {
+            color: #ae81ff;
+        }
+        
+        .rules-list {
+            margin: 1.5rem 0;
+        }
+        
+        .rules-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .rules-list li:before {
+            content: '✅';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>Python Trainer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#basics">Python Basics</a></li>
+                    <li><a href="#advanced">Advanced Python</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Master Python Programming</h2>
+            <p>Comprehensive training resources for Python developers of all levels. Learn core concepts, advanced topics, and practical applications.</p>
+            <a href="index.html#basics" class="btn">Start Learning</a>
+        </div>
+    </section>
+
+
+
+        <!-- Detail View for Comments & Indentation -->
+        <div id="comments-detail" class="detail-view">
+            <div class="detail-header">
+                <h2>Python Comments & Indentation</h2>
+                <button class="back-button"><a href="index.html#basics" style="color: white; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Back to Topics</a>
+                </button>
+            </div>
+
+            <h3>1. Comments in Python</h3>
+            
+            <div class="info-box">
+                <p><strong>Single-line:</strong> # comment</p>
+                <p><strong>Multi-line:</strong> triple quotes """ ... """ or ''' ... ''' (used more for docstrings)</p>
+            </div>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># This is a comment</span><br>
+                <span class="code-function">print</span>(<span class="code-string">"Hello"</span>)&nbsp;&nbsp;<span class="code-comment"># This prints Hello</span>
+            </div>
+            <div class="code-output">
+                Hello
+            </div>
+
+            <h4>Example (Harder — docstring as comment):</h4>
+            <div class="code-example correct">
+                <span class="code-comment">"""</span><br>
+                <span class="code-comment">This is a multi-line comment</span><br>
+                <span class="code-comment">Technically, it's a string literal not assigned to a variable</span><br>
+                <span class="code-comment">Used often for documentation</span><br>
+                <span class="code-comment">"""</span><br>
+                <span class="code-keyword">def</span> <span class="code-function">greet</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"""This function greets the user."""</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Hi there!"</span>)<br><br>
+                
+                <span class="code-function">greet</span>()
+            </div>
+            <div class="code-output">
+                Hi there!
+            </div>
+
+            <h4>More Comment Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Calculate the area of a circle</span><br>
+                radius = <span class="code-number">5</span><br>
+                area = <span class="code-number">3.14159</span> * radius ** <span class="code-number">2</span>&nbsp;&nbsp;<span class="code-comment"># Formula: πr²</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"Area: {area}"</span>)<br><br>
+                
+                <span class="code-comment"># TODO: Add input validation here</span><br>
+                <span class="code-comment"># FIXME: Handle edge cases</span><br><br>
+                
+                <span class="code-comment">'''</span><br>
+                <span class="code-comment">This is another way to write</span><br>
+                <span class="code-comment">multi-line comments in Python</span><br>
+                <span class="code-comment">Using single quotes instead of double</span><br>
+                <span class="code-comment">'''</span>
+            </div>
+            <div class="code-output">
+                Area: 78.53975
+            </div>
+
+            <h3>2. Indentation in Python</h3>
+            
+            <div class="info-box">
+                <p>Indentation is not optional in Python — it defines code structure.</p>
+                <p>Standard practice is to use 4 spaces for each indentation level.</p>
+            </div>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">3</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(i)
+            </div>
+            <div class="code-output">
+                0
+                1
+                2
+            </div>
+
+            <h4>Example (Harder — nested indentation):</h4>
+            <div class="code-example correct">
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">3</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> j <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">2</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">f"i={i}, j={j}"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Inner loop ended"</span>)
+            </div>
+            <div class="code-output">
+                i=0, j=0
+                i=0, j=1
+                Inner loop ended
+                i=1, j=0
+                i=1, j=1
+                Inner loop ended
+                i=2, j=0
+                i=2, j=1
+                Inner loop ended
+            </div>
+
+            <h4>More Indentation Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Conditional statements with proper indentation</span><br>
+                x = <span class="code-number">10</span><br>
+                <span class="code-keyword">if</span> x > <span class="code-number">5</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"x is greater than 5"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> x > <span class="code-number">8</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"x is also greater than 8"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> x == <span class="code-number">10</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"x is exactly 10"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"x is not greater than 8"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"x is not greater than 5"</span>)
+            </div>
+            <div class="code-output">
+                x is greater than 5
+                x is also greater than 8
+                x is exactly 10
+            </div>
+
+            <h4>Function with Proper Indentation:</h4>
+            <div class="code-example correct">
+                <span class="code-keyword">def</span> <span class="code-function">calculate_stats</span>(numbers):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">"""Calculate basic statistics for a list of numbers."""</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;total = <span class="code-function">sum</span>(numbers)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;count = <span class="code-function">len</span>(numbers)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;average = total / count<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Find maximum value</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;maximum = numbers[<span class="code-number">0</span>]<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> num <span class="code-keyword">in</span> numbers:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> num > maximum:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maximum = num<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"total"</span>: total,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"count"</span>: count,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"average"</span>: average,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"maximum"</span>: maximum<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+                
+                <span class="code-comment"># Using the function</span><br>
+                data = [<span class="code-number">4</span>, <span class="code-number">7</span>, <span class="code-number">2</span>, <span class="code-number">9</span>, <span class="code-number">5</span>]<br>
+                stats = <span class="code-function">calculate_stats</span>(data)<br>
+                <span class="code-function">print</span>(stats)
+            </div>
+            <div class="code-output">
+                {'total': 27, 'count': 5, 'average': 5.4, 'maximum': 9}
+            </div>
+
+            <h4>Incorrect Indentation Examples:</h4>
+            <div class="code-example incorrect">
+                <span class="code-comment">#Incorrect: Missing indentation</span><br>
+                <span class="code-keyword">if</span> <span class="code-keyword">True</span>:<br>
+                <span class="code-function">print</span>(<span class="code-string">"Hello"</span>)<br><br>
+                
+                <span class="code-comment">#Incorrect: Inconsistent indentation</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">3</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(i)<br>
+                &nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Done"</span>)<br><br>
+                
+                <span class="code-comment">#Incorrect: Mixing tabs and spaces</span><br>
+                <span class="code-keyword">def</span> <span class="code-function">test</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Indented with 4 spaces"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Indented with tab"</span>)&nbsp;&nbsp;<span class="code-comment"># This will cause error</span>
+            </div>
+            <div class="code-output">
+                IndentationError: expected an indented block
+            </div>
+
+            <h4>Corrected Indentation Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment">#Correct: Proper indentation</span><br>
+                <span class="code-keyword">if</span> <span class="code-keyword">True</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Hello"</span>)<br><br>
+                
+                <span class="code-comment">#Correct: Consistent indentation</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">3</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(i)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Done"</span>)<br><br>
+                
+                <span class="code-comment">#Correct: Using only spaces (recommended)</span><br>
+                <span class="code-keyword">def</span> <span class="code-function">test</span>():<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Indented with 4 spaces"</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Also indented with 4 spaces"</span>)
+            </div>
+            <div class="code-output">
+                Hello
+                0
+                Done
+                1
+                Done
+                2
+                Done
+                Indented with 4 spaces
+                Also indented with 4 spaces
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>Python Trainer</h3>
+            <p>Comprehensive Python learning resources for developers</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Contact: trainer@pythonlearning.com</p>
+            <p>&copy; 2023 Python Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Show detail view when a topic card is clicked
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const topic = this.getAttribute('data-topic');
+                
+                // Show comments details
+                if (topic === 'comments') {
+                    document.getElementById('comments-detail').classList.add('active');
+                    window.scrollTo({
+                        top: document.getElementById('comments-detail').offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hide detail view
+        function hideDetailView() {
+            document.getElementById('comments-detail').classList.remove('active');
+            window.scrollTo({
+                top: document.getElementById('basics').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>

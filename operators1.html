@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Trainer - Operators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style: none;
+        }
+        
+        .topic-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-content li:before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Detail View */
+        .detail-view {
+            display: block;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-view.active {
+            display: block;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .back-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            position: relative;
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 0.5rem 0 1.5rem 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            border-left: 4px solid var(--accent);
+            white-space: pre-wrap;
+        }
+        
+        .code-example.correct {
+            border-left: 4px solid var(--success);
+        }
+        
+        .code-example.incorrect {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-function {
+            color: #e6db74;
+        }
+        
+        .code-string {
+            color: #a6e22e;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-number {
+            color: #ae81ff;
+        }
+        
+        .rules-list {
+            margin: 1.5rem 0;
+        }
+        
+        .rules-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .rules-list li:before {
+            content: '✔';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        .operator-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .operator-table th, .operator-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .operator-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .operator-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .truth-table th, .truth-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        
+        .truth-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .truth-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .operator-table, .truth-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>Python Trainer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#basics">Python Basics</a></li>
+                    <li><a href="#advanced">Advanced Python</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Master Python Programming</h2>
+            <p>Comprehensive training resources for Python developers of all levels. Learn core concepts, advanced topics, and practical applications.</p>
+            <a href="#basics" class="btn">Start Learning</a>
+        </div>
+    </section>
+
+    
+        <!-- Detail View for Operators -->
+        <div id="operators-detail" class="detail-view">
+            <div class="detail-header">
+                <h2>Python Operators</h2>
+                <button class="back-button" onclick="hideDetailView()">
+                    <i class="fas fa-arrow-left"></i> Back to Topics
+                </button>
+            </div>
+
+            <h3>1. Arithmetic Operators</h3>
+            <p>Used for basic math operations.</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example (a=10, b=3)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>+</td>
+                        <td>Addition</td>
+                        <td>a + b → 13</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>Subtraction</td>
+                        <td>a - b → 7</td>
+                    </tr>
+                    <tr>
+                        <td>*</td>
+                        <td>Multiplication</td>
+                        <td>a * b → 30</td>
+                    </tr>
+                    <tr>
+                        <td>/</td>
+                        <td>Division (float)</td>
+                        <td>a / b → 3.333...</td>
+                    </tr>
+                    <tr>
+                        <td>//</td>
+                        <td>Floor division</td>
+                        <td>a // b → 3</td>
+                    </tr>
+                    <tr>
+                        <td>%</td>
+                        <td>Modulus (remainder)</td>
+                        <td>a % b → 1</td>
+                    </tr>
+                    <tr>
+                        <td>**</td>
+                        <td>Exponent (power)</td>
+                        <td>a ** b → 1000</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                a, b = <span class="code-number">10</span>, <span class="code-number">3</span><br>
+                <span class="code-function">print</span>(a + b)&nbsp;&nbsp;&nbsp;<span class="code-comment"># 13</span><br>
+                <span class="code-function">print</span>(a - b)&nbsp;&nbsp;&nbsp;<span class="code-comment"># 7</span><br>
+                <span class="code-function">print</span>(a * b)&nbsp;&nbsp;&nbsp;<span class="code-comment"># 30</span><br>
+                <span class="code-function">print</span>(a / b)&nbsp;&nbsp;&nbsp;<span class="code-comment"># 3.333...</span>
+            </div>
+            <div class="code-output">
+                13
+                7
+                30
+                3.3333333333333335
+            </div>
+
+            <h4>Example (Harder — real use cases):</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Calculate compound interest</span><br>
+                p, r, t = <span class="code-number">1000</span>, <span class="code-number">0.05</span>, <span class="code-number">3</span><br>
+                amount = p * (<span class="code-number">1</span> + r) ** t<br>
+                <span class="code-function">print</span>(amount)&nbsp;&nbsp;<span class="code-comment"># 1157.625</span>
+                
+                
+            </div>
+            <div class="code-output">
+                1157.6250000000002
+            </div>
+            <div class="code-example correct">
+                <span class="code-comment"># Check if a number is even or odd</span><br>
+                num = <span class="code-number">17</span><br>
+                <span class="code-keyword">if</span> num % <span class="code-number">2</span> == <span class="code-number">0</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Even"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Odd"</span>)
+            </div>
+            <div class="code-output">
+                Odd
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Calculate area and circumference of a circle</span><br>
+                radius = <span class="code-number">7</span><br>
+                pi = <span class="code-number">3.14159</span><br>
+                area = pi * (radius ** <span class="code-number">2</span>)<br>
+                circumference = <span class="code-number">2</span> * pi * radius<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Area: {area:.2f}, Circumference: {circumference:.2f}"</span>)<br><br>
+                
+                <span class="code-comment"># Convert seconds to hours, minutes, seconds</span><br>
+                total_seconds = <span class="code-number">3665</span><br>
+                hours = total_seconds // <span class="code-number">3600</span><br>
+                minutes = (total_seconds % <span class="code-number">3600</span>) // <span class="code-number">60</span><br>
+                seconds = total_seconds % <span class="code-number">60</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"{hours}h {minutes}m {seconds}s"</span>)<br><br>
+                
+                <span class="code-comment"># Calculate BMI and categorize</span><br>
+                weight_kg = <span class="code-number">68</span><br>
+                height_m = <span class="code-number">1.75</span><br>
+                bmi = weight_kg / (height_m ** <span class="code-number">2</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"BMI: {bmi:.1f}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if a number is a palindrome</span><br>
+                num = <span class="code-number">12321</span><br>
+                original = num<br>
+                reversed_num = <span class="code-number">0</span><br>
+                <span class="code-keyword">while</span> num > <span class="code-number">0</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;digit = num % <span class="code-number">10</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;reversed_num = reversed_num * <span class="code-number">10</span> + digit<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;num = num // <span class="code-number">10</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"Is palindrome: {original == reversed_num}"</span>)
+            </div>
+            <div class="code-output">
+                Area: 153.94, Circumference: 43.98
+                1h 1m 5s
+                BMI: 22.2
+                Is palindrome: True
+            </div>
+
+            <h3>2. Comparison Operators</h3>
+            <p>Used to compare values — always return True or False.</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example (a=10, b=5)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>==</td>
+                        <td>Equal to</td>
+                        <td>a == b → False</td>
+                    </tr>
+                    <tr>
+                        <td>!=</td>
+                        <td>Not equal to</td>
+                        <td>a != b → True</td>
+                    </tr>
+                    <tr>
+                        <td>></td>
+                        <td>Greater than</td>
+                        <td>a > b → True</td>
+                    </tr>
+                    <tr>
+                        <td><</td>
+                        <td>Less than</td>
+                        <td>a < b → False</td>
+                    </tr>
+                    <tr>
+                        <td>>=</td>
+                        <td>Greater than or equal to</td>
+                        <td>a >= b → True</td>
+                    </tr>
+                    <tr>
+                        <td><=</td>
+                        <td>Less than or equal to</td>
+                        <td>a <= b → False</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                x, y = <span class="code-number">7</span>, <span class="code-number">10</span><br>
+                <span class="code-function">print</span>(x == y)&nbsp;&nbsp;<span class="code-comment"># False</span><br>
+                <span class="code-function">print</span>(x < y)&nbsp;&nbsp;&nbsp;<span class="code-comment"># True</span>
+            </div>
+            <div class="code-output">
+                False
+                True
+            </div>
+
+            <h4>Example (Harder — chained comparisons):</h4>
+            <div class="code-example correct">
+                age = <span class="code-number">20</span><br>
+                <span class="code-comment"># Check if age is between 18 and 30</span><br>
+                <span class="code-function">print</span>(<span class="code-number">18</span> <= age <= <span class="code-number">30</span>)&nbsp;&nbsp;<span class="code-comment"># True</span>
+            </div>
+            <div class="code-output">
+                True
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Check if a year is a leap year</span><br>
+                year = <span class="code-number">2024</span><br>
+                is_leap = (year % <span class="code-number">4</span> == <span class="code-number">0</span> <span class="code-keyword">and</span> year % <span class="code-number">100</span> != <span class="code-number">0</span>) <span class="code-keyword">or</span> (year % <span class="code-number">400</span> == <span class="code-number">0</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"{year} is leap year: {is_leap}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if a triangle is valid</span><br>
+                a, b, c = <span class="code-number">5</span>, <span class="code-number">7</span>, <span class="code-number">10</span><br>
+                is_valid = (a + b > c) <span class="code-keyword">and</span> (a + c > b) <span class="code-keyword">and</span> (b + c > a)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Triangle with sides {a}, {b}, {c} is valid: {is_valid}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if a number is within a specific range</span><br>
+                num = <span class="code-number">42</span><br>
+                in_range = (<span class="code-number">10</span> <= num <= <span class="code-number">50</span>) <span class="code-keyword">and</span> (num % <span class="code-number">2</span> == <span class="code-number">0</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"{num} is even and between 10 and 50: {in_range}"</span>)<br><br>
+                
+                <span class="code-comment"># Compare strings lexicographically</span><br>
+                str1 = <span class="code-string">"apple"</span><br>
+                str2 = <span class="code-string">"banana"</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"'{str1}' comes before '{str2}': {str1 < str2}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"'{str1}' equals '{str2}': {str1 == str2}"</span>)
+            </div>
+            <div class="code-output">
+                2024 is leap year: True
+                Triangle with sides 5, 7, 10 is valid: True
+                42 is even and between 10 and 50: True
+                'apple' comes before 'banana': True
+                'apple' equals 'banana': False
+            </div>
+
+            <h3>3. Logical Operators</h3>
+            <p>Used to combine conditions.</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>and</td>
+                        <td>True if both conditions True</td>
+                    </tr>
+                    <tr>
+                        <td>or</td>
+                        <td>True if at least one True</td>
+                    </tr>
+                    <tr>
+                        <td>not</td>
+                        <td>Inverts True ↔ False</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Truth Tables:</h4>
+            <table class="truth-table">
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>A and B</th>
+                        <th>A or B</th>
+                        <th>not A</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>True</td>
+                        <td>True</td>
+                        <td>True</td>
+                        <td>True</td>
+                        <td>False</td>
+                    </tr>
+                    <tr>
+                        <td>True</td>
+                        <td>False</td>
+                        <td>False</td>
+                        <td>True</td>
+                        <td>False</td>
+                    </tr>
+                    <tr>
+                        <td>False</td>
+                        <td>True</td>
+                        <td>False</td>
+                        <td>True</td>
+                        <td>True</td>
+                    </tr>
+                    <tr>
+                        <td>False</td>
+                        <td>False</td>
+                        <td>False</td>
+                        <td>False</td>
+                        <td>True</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                x = <span class="code-number">5</span><br>
+                <span class="code-function">print</span>(x > <span class="code-number">0</span> <span class="code-keyword">and</span> x < <span class="code-number">10</span>)&nbsp;&nbsp;<span class="code-comment"># True</span><br>
+                <span class="code-function">print</span>(x > <span class="code-number">10</span> <span class="code-keyword">or</span> x == <span class="code-number">5</span>)&nbsp;&nbsp;<span class="code-comment"># True</span><br>
+                <span class="code-function">print</span>(<span class="code-keyword">not</span>(x == <span class="code-number">5</span>))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># False</span>
+            </div>
+            <div class="code-output">
+                True
+                True
+                False
+            </div>
+
+            <h4>Example (Harder — nested conditions):</h4>
+            <div class="code-example correct">
+                username = <span class="code-string">"admin"</span><br>
+                password = <span class="code-string">"1234"</span><br><br>
+                
+                <span class="code-keyword">if</span> username == <span class="code-string">"admin"</span> <span class="code-keyword">and</span> password == <span class="code-string">"1234"</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Login successful"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Login failed"</span>)
+            </div>
+            <div class="code-output">
+                Login successful
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Check if a number is positive, negative, or zero</span><br>
+                num = <span class="code-number">-5</span><br>
+                <span class="code-keyword">if</span> num > <span class="code-number">0</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"Positive"</span>)<br>
+                <span class="code-keyword">elif</span> num < <span class="code-number">0</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"Negative"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="code-string">"Zero"</span>)<br><br>
+                
+                <span class="code-comment"># Check password strength</span><br>
+                password = <span class="code-string">"Secure123!"</span><br>
+                has_upper = <span class="code-keyword">any</span>(char.isupper() <span class="code-keyword">for</span> char <span class="code-keyword">in</span> password)<br>
+                has_lower = <span class="code-keyword">any</span>(char.islower() <span class="code-keyword">for</span> char <span class="code-keyword">in</span> password)<br>
+                has_digit = <span class="code-keyword">any</span>(char.isdigit() <span class="code-keyword">for</span> char <span class="code-keyword">in</span> password)<br>
+                has_special = <span class="code-keyword">any</span>(<span class="code-keyword">not</span> char.isalnum() <span class="code-keyword">for</span> char <span class="code-keyword">in</span> password)<br>
+                is_strong = <span class="code-keyword">len</span>(password) >= <span class="code-number">8</span> <span class="code-keyword">and</span> has_upper <span class="code-keyword">and</span> has_lower <span class="code-keyword">and</span> has_digit <span class="code-keyword">and</span> has_special<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Password is strong: {is_strong}"</span>)<br><br>
+                <span class="code-comment"># Determine if a year is a century year and if it's a leap year</span><br>
+                year = <span class="code-number">2000</span><br>
+                is_century = year % <span class="code-number">100</span> == <span class="code-number">0</span><br>
+                is_leap = (year % <span class="code-number">4</span>    
+== <span class="code-number">0</span> <span class="code-keyword">and</span> year % <span class="code-number">100</span> != <span class="code-number">0</span>) <span class="code-keyword">or</span> (year % <span class="code-number">400</span> == <span class="code-number">0</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">
+f"{year} is century year: {is_century}, leap year: {is_leap}"</span>)<br><br>
+                <span class="code-comment"># Determine eligibility for a senior citizen discount</span><br>
+                age = <span class="code-number">65</span><br>
+                has_id = <span class="code-keyword">True</span><br>
+                is_eligible = age >= <span class="code-number">60</span> <span class="code-keyword">and</span> has_id<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Eligible for senior discount: {is_eligible}"</span>)
+            </div>
+            <div class="code-output">
+                Negative
+                Password is strong: True
+                2000 is century year: True, leap year: True
+                Eligible for senior discount: True
+            </div>
+
+            <h3>Rules & Best Practices for Using Operators</h3>
+            <ul class="rules-list">
+                <li>Use parentheses to clarify complex expressions.</li>
+                <li>Follow operator precedence (PEMDAS/BODMAS) rules.</li>
+                <li>Avoid mixing data types without explicit conversion.</li>
+                <li>Use 'is' and 'is not' for identity comparisons, not equality.</li>
+                <li>Test edge cases, especially with division and logical operations.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Note:</strong> Python's operators are designed to be intuitive and readable. Always aim for code clarity, especially when combining multiple operators in a single expression.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+ <footer id="contact">
+        <div class="container footer-content">
+            <h3>Python Trainer</h3>
+            <p>Comprehensive Python learning resources for developers</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Contact: trainer@pythonlearning.com</p>
+            <p>&copy; 2023 Python Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Show detail view for a topic
+        function showDetailView(topic) {
+            document.querySelector('.topics-grid').style.display = 'none';
+            if (topic === 'operators') {
+                document.getElementById('operators-detail').style.display = 'block';
+            }
+            // Add more topics as needed
+        }
+
+        // Hide detail view and return to topics
+        function hideDetailView() {
+            document.getElementById('operators-detail').style.display = 'none';
+            document.querySelector('.topics-grid').style.display = 'grid';
+        }
+
+        // Add event listeners to topic cards
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const topic = card.getAttribute('data-topic');
+                showDetailView(topic);
+            });
+        });
+    </script>

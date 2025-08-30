@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Trainer - Variables and Data Types</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style: none;
+        }
+        
+        .topic-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-content li:before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Detail View */
+        .detail-view {
+            display: block;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-view.active {
+            display: block;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .back-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            position: relative;
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 0.5rem 0 1.5rem 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .code-example.correct {
+            border-left: 4px solid var(--success);
+        }
+        
+        .code-example.incorrect {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-function {
+            color: #e6db74;
+        }
+        
+        .code-string {
+            color: #a6e22e;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-number {
+            color: #ae81ff;
+        }
+        
+        .rules-list {
+            margin: 1.5rem 0;
+        }
+        
+        .rules-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .rules-list li:before {
+            content: '✅';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .data-types-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .data-types-table th, .data-types-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .data-types-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .data-types-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .data-types-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>Python Trainer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#basics">Python Basics</a></li>
+                    <li><a href="#advanced">Advanced Python</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Master Python Programming</h2>
+            <p>Comprehensive training resources for Python developers of all levels. Learn core concepts, advanced topics, and practical applications.</p>
+            <a href="#basics" class="btn">Start Learning</a>
+        </div>
+    </section>
+
+
+
+        <!-- Detail View for Variables & Data Types -->
+        <div id="variables-detail" class="detail-view">
+            <div class="detail-header">
+                <h2>Python Variables and Data Types</h2>
+                <button class="back-button">
+                   <a href="home.html#basics" id="back-to-topics" style="color: white; text-decoration: none;"> <i class="fas fa-arrow-left"></i> Back to Topics</a>
+                </button>
+            </div>
+
+            <h3>1. Variables</h3>
+            <p>Variables store data. In Python:</p>
+            
+            <ul class="rules-list">
+                <li>No need to declare type — Python decides it for you (dynamic typing)</li>
+                <li>Names must start with a letter or underscore (_), not a number</li>
+                <li>Can change type at runtime</li>
+            </ul>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                name = <span class="code-string">"Harish"</span><br>
+                age = <span class="code-number">25</span><br>
+                price = <span class="code-number">99.5</span><br>
+                <span class="code-function">print</span>(name, age, price)
+            </div>
+            <div class="code-output">
+                Harish 25 99.5
+            </div>
+
+            <h4>Example (Harder — dynamic typing & swapping):</h4>
+            <div class="code-example correct">
+                x = <span class="code-number">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># int</span><br>
+                x = <span class="code-string">"Ten"</span>&nbsp;&nbsp;&nbsp;<span class="code-comment"># now a string</span><br>
+                <span class="code-function">print</span>(x)<br><br>
+                
+                <span class="code-comment"># Swapping values without temp variable</span><br>
+                a, b = <span class="code-number">5</span>, <span class="code-number">7</span><br>
+                a, b = b, a<br>
+                <span class="code-function">print</span>(a, b)&nbsp;&nbsp;<span class="code-comment"># 7 5</span>
+            </div>
+            <div class="code-output">
+                Ten<br>
+                7 5
+            </div>
+
+            <h3>2. Data Types</h3>
+            <p>Python's core built-in types:</p>
+            
+            <table class="data-types-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>int</td>
+                        <td>10, -3, 0</td>
+                    </tr>
+                    <tr>
+                        <td>float</td>
+                        <td>3.14, -0.5</td>
+                    </tr>
+                    <tr>
+                        <td>str</td>
+                        <td>"Hello", 'World'</td>
+                    </tr>
+                    <tr>
+                        <td>list</td>
+                        <td>[1, 2, 3]</td>
+                    </tr>
+                    <tr>
+                        <td>tuple</td>
+                        <td>(1, 2, 3)</td>
+                    </tr>
+                    <tr>
+                        <td>dict</td>
+                        <td>{"name": "Harish", "age": 25}</td>
+                    </tr>
+                    <tr>
+                        <td>set</td>
+                        <td>{1, 2, 3}</td>
+                    </tr>
+                    <tr>
+                        <td>bool</td>
+                        <td>True, False</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                age = <span class="code-number">30</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># int</span><br>
+                price = <span class="code-number">99.99</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># float</span><br>
+                name = <span class="code-string">"Python"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># string</span><br>
+                fruits = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]&nbsp;&nbsp;<span class="code-comment"># list</span><br>
+                coordinates = (<span class="code-number">10</span>, <span class="code-number">20</span>)&nbsp;&nbsp;<span class="code-comment"># tuple</span><br>
+                person = {<span class="code-string">"name"</span>: <span class="code-string">"Harish"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>}&nbsp;&nbsp;<span class="code-comment"># dictionary</span><br>
+                unique_nums = {<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">3</span>}&nbsp;&nbsp;<span class="code-comment"># set (duplicates removed)</span><br>
+                is_active = <span class="code-keyword">True</span>&nbsp;&nbsp;<span class="code-comment"># boolean</span><br><br>
+                
+                <span class="code-function">print</span>(<span class="code-function">type</span>(fruits))
+            </div>
+            <div class="code-output">
+                &lt;class 'list'&gt;
+            </div>
+
+            <h4>Example (Harder — mixing types & nesting):</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Nested list & dict</span><br>
+                students = [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<span class="code-string">"name"</span>: <span class="code-string">"Harish"</span>, <span class="code-string">"skills"</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"React"</span>]},<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<span class="code-string">"name"</span>: <span class="code-string">"Asha"</span>, <span class="code-string">"skills"</span>: [<span class="code-string">"Java"</span>, <span class="code-string">"SQL"</span>]}<br>
+                ]<br><br>
+                
+                <span class="code-comment"># Access second student's first skill</span><br>
+                <span class="code-function">print</span>(students[<span class="code-number">1</span>][<span class="code-string">"skills"</span>][<span class="code-number">0</span>])&nbsp;&nbsp;<span class="code-comment"># Java</span>
+            </div>
+            <div class="code-output">
+                Java
+            </div>
+
+            <h3>3. Input and Type Conversion</h3>
+            <div class="code-example correct">
+                <span class="code-comment"># input() function</span><br>
+                name = <span class="code-function">input</span>(<span class="code-string">"Enter your name: "</span>)<br>
+                <span class="code-function">print</span>(name)<br><br> 
+            </div>
+            <div class="code-output">
+                Enter your name: Hi<br>
+                Hi
+                
+            </div>
+            <div class="code-example correct">
+                
+                a = <span class="code-number">25</span><br>
+                <span class="code-function">print</span>(<span class="code-function">type</span>(a))
+                
+                   </div>
+            <div class="code-output">
+                &lt;class 'int'&gt;<br>
+                
+            </div>
+             
+             
+            <div class="code-example correct">
+                x = <span class="code-number">15</span><br>
+                <span class="code-function">print</span>(x)<br>
+                x = x + <span class="code-number">10</span><br>
+                <span class="code-function">print</span>(x)<br>
+                
+                </div>
+            <div class="code-output">
+                15<br>
+                25<br>
+                
+            </div>
+             
+            <div class="code-example correct">
+               
+                age = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"ENTER YOUR AGE: "</span>))<br>
+                <span class="code-function">print</span>(age)<br>
+                <span class="code-function">print</span>(<span class="code-function">type</span>(age))
+            </div>
+            <div class="code-output">
+                
+                ENTER YOUR AGE: 9<br>
+                9<br>
+                &lt;class 'int'&gt;
+            </div>
+
+            <h3>4. Data Type Conversions</h3>
+            <div class="code-example correct">
+                <span class="code-comment"># Data type conversions</span><br>
+                age = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"Enter your age: "</span>))<br>
+                <span class="code-function">print</span>(age)<br>
+                age = age + <span class="code-number">3</span><br>
+                <span class="code-function">print</span>(age)<br><br>
+                
+                height = <span class="code-function">float</span>(<span class="code-function">input</span>(<span class="code-string">"Enter your height: "</span>))<br>
+                <span class="code-function">print</span>(height)<br>
+                <span class="code-function">print</span>(<span class="code-function">type</span>(height))
+            </div>
+            <div class="code-output">
+                Enter your age: 10<br>
+                10<br>
+                13<br>
+                Enter your height: 100<br>
+                100.0<br>
+                &lt;class 'float'&gt;
+            </div>
+
+            <h3>5. Printing Variables</h3>
+            <div class="code-example correct">
+                name = <span class="code-string">"vishnu"</span><br>
+                age = <span class="code-number">28</span><br>
+                height = <span class="code-number">5.7</span><br><br>
+                
+                <span class="code-function">print</span>(name)<br>
+                <span class="code-function">print</span>(age)<br>
+                <span class="code-function">print</span>(height)<br>
+                <span class="code-function">print</span>(<span class="code-function">type</span>(height))<br>
+            </div>
+            <div class="code-output">
+                vishnu<br>
+                28<br>
+                5.7<br>
+                &lt;class 'float'&gt;<br>
+                            </div>
+            <div class="code-example correct">
+               
+                <span class="code-function">print</span>(name, age, height)<br>
+                
+            </div>
+             <div class="code-output">
+               
+                vishnu 28 5.7<br>
+            </div>
+            <div class="code-example correct">
+                    
+                <span class="code-function">print</span>(<span class="code-string">"Your name is: "</span>, name)<br>
+                <span class="code-function">print</span>(<span class="code-string">"Your age is:"</span>, age)<br>
+                <span class="code-function">print</span>(<span class="code-string">"Your height is:"</span>, height)<br>
+            </div>
+            <div class="code-output">
+                    
+                Your name is: vishnu<br>
+                Your age is: 28<br>
+                Your height is: 5.7<br>
+        </div>
+        <div class="code-example correct">
+             <span class="code-function">print</span>(<span class="code-string">"Your name is"</span>, name, <span class="code-string">"your age is"</span>, age, <span class="code-string">"your height is"</span>, height)<br>
+
+        </div>
+        <div class="code-output">
+             Your name is vishnu your age is 28 your height is 5.7<br>
+        </div>
+        <div class="code-example correct">
+                            <span class="code-function">print</span>(<span class="code-string">f"Your name is {name} your age is {age} your height is {height}"</span>)
+            
+        </div>
+        <div class="code-output">
+             Your name is vishnu your age is 28 your height is 5.7<br>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>Python Trainer</h3>
+            <p>Comprehensive Python learning resources for developers</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Contact: trainer@pythonlearning.com</p>
+            <p>&copy; 2023 Python Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Show detail view when a topic card is clicked
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const topic = this.getAttribute('data-topic');
+                
+                // Show variables details
+                if (topic === 'variables') {
+                    document.getElementById('variables-detail').classList.add('active');
+                    window.scrollTo({
+                        top: document.getElementById('variables-detail').offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hide detail view
+        function hideDetailView() {
+            document.getElementById('variables-detail').classList.remove('active');
+            window.scrollTo({
+                top: document.getElementById('basics').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>

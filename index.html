@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Trainer - Master Python Programming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style: none;
+        }
+        
+        .topic-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-content li:before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>Python Trainer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#basics">Python Basics</a></li>
+                    <li><a href="#advanced">Advanced Python</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Master Python Programming</h2>
+            <p>Comprehensive training resources for Python developers of all levels. Learn core concepts, advanced topics, and practical applications.</p>
+            <a href="#basics" class="btn">Start Learning</a>
+        </div>
+    </section>
+
+    <!-- Python Basics Section -->
+    <section id="basics" class="container">
+        <h2 class="section-title">Python Basics (Core Language)</h2>
+        <div class="topics-grid">
+            <!-- Syntax & Basics -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Syntax & Basics</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li><a href="syntax.html"  style="color: #333; text-decoration: none; " >Syntax</a></li>
+                        <li><a href="variables.html" style="color: #333; text-decoration: none; ">Variables, data types (int, float, str, list, tuple, dict, set, bool)</a></li>
+                        <li><a href="iofunction.html" style="color: #333; text-decoration: none; ">Input/output functions</a></li>
+                        <li><a href="comments.html" style="color: #333; text-decoration: none; ">Comments & indentation</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Operators -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Operators</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li><a href="operators1.html"  style="color: #333; text-decoration: none; " >Arithmetic, comparison, logical</a></li>
+                        <li><a href="operators2.html"  style="color: #333; text-decoration: none; " >Assignment, membership, identity</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Control Flow -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Control Flow</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>if, elif, else statements</li>
+                        <li>for, while loops</li>
+                        <li>break, continue, pass</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Functions -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Functions</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Defining functions, parameters, return values</li>
+                        <li>Default & keyword arguments</li>
+                        <li>Lambda functions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Data Structures -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Data Structures</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>List, Tuple, Set, Dictionary</li>
+                        <li>List comprehensions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Strings -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Strings</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Slicing, formatting, methods</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modules & Packages -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Modules & Packages</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>import, from ... import</li>
+                        <li>Built-in modules (math, datetime, os, random, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Python Section -->
+    <section id="advanced" class="container">
+        <h2 class="section-title">Advanced Python</h2>
+        <div class="topics-grid">
+            <!-- File Handling -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>File Handling</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>open, read, write, append</li>
+                        <li>Context managers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Exception Handling -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Exception Handling</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>try, except, finally</li>
+                        <li>raise exceptions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OOP -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Object-Oriented Programming (OOP)</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Class & object creation</li>
+                        <li>Inheritance, polymorphism, encapsulation</li>
+                        <li>__init__, __str__, and other magic methods</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Iterators & Generators -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Iterators & Generators</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Iterator protocol</li>
+                        <li>Generator functions and expressions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Decorators -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Decorators</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Function decorators</li>
+                        <li>Class decorators</li>
+                        <li>Parameterized decorators</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Virtual Environments -->
+            <div class="topic-card">
+                <div class="topic-header">
+                    <h3>Virtual Environments</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>venv, virtualenv</li>
+                        <li>pip package management</li>
+                        <li>Dependency management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>Python Trainer</h3>
+            <p>Comprehensive Python learning resources for developers</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Contact: trainer@pythonlearning.com</p>
+            <p>&copy; 2023 Python Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

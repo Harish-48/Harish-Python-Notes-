@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Trainer - Operators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --accent: #4B8BBE;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .topic-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style: none;
+        }
+        
+        .topic-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-content li:before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Detail View */
+        .detail-view {
+            display: block;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-view.active {
+            display: block;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .back-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            position: relative;
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 0.5rem 0 1.5rem 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            border-left: 4px solid var(--accent);
+            white-space: pre-wrap;
+        }
+        
+        .code-example.correct {
+            border-left: 4px solid var(--success);
+        }
+        
+        .code-example.incorrect {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-function {
+            color: #e6db74;
+        }
+        
+        .code-string {
+            color: #a6e22e;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-number {
+            color: #ae81ff;
+        }
+        
+        .rules-list {
+            margin: 1.5rem 0;
+        }
+        
+        .rules-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .rules-list li:before {
+            content: '✅';
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        .operator-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .operator-table th, .operator-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .operator-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .operator-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .operator-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>Python Trainer</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#basics">Python Basics</a></li>
+                    <li><a href="#advanced">Advanced Python</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Master Python Programming</h2>
+            <p>Comprehensive training resources for Python developers of all levels. Learn core concepts, advanced topics, and practical applications.</p>
+            <a href="#basics" class="btn">Start Learning</a>
+        </div>
+    </section>
+
+    <!-- Python Basics Section -->
+    <section id="basics" class="container">
+        <h2 class="section-title">Python Basics (Core Language)</h2>
+        <div class="topics-grid">
+            <!-- Syntax & Basics -->
+            <div class="topic-card" data-topic="syntax">
+                <div class="topic-header">
+                    <h3>Syntax & Basics</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Variables, data types (int, float, str, list, tuple, dict, set, bool)</li>
+                        <li>Input/output functions</li>
+                        <li>Comments & indentation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Variables & Data Types -->
+            <div class="topic-card" data-topic="variables">
+                <div class="topic-header">
+                    <h3>Variables & Data Types</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Variable declaration and assignment</li>
+                        <li>Dynamic typing</li>
+                        <li>Core data types with examples</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Input/Output Functions -->
+            <div class="topic-card" data-topic="io">
+                <div class="topic-header">
+                    <h3>Input/Output Functions</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>print() function</li>
+                        <li>input() function</li>
+                        <li>Type conversion with I/O</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Operators -->
+            <div class="topic-card" data-topic="operators">
+                <div class="topic-header">
+                    <h3>Operators</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Arithmetic operators</li>
+                        <li>Comparison operators</li>
+                        <li>Logical operators</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Assignment, Membership, Identity -->
+            <div class="topic-card" data-topic="assignment">
+                <div class="topic-header">
+                    <h3>Assignment, Membership, Identity</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Assignment operators</li>
+                        <li>Membership operators</li>
+                        <li>Identity operators</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Control Flow -->
+            <div class="topic-card" data-topic="control-flow">
+                <div class="topic-header">
+                    <h3>Control Flow</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>if, elif, else statements</li>
+                        <li>for, while loops</li>
+                        <li>break, continue, pass</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Functions -->
+            <div class="topic-card" data-topic="functions">
+                <div class="topic-header">
+                    <h3>Functions</h3>
+                </div>
+                <div class="topic-content">
+                    <ul>
+                        <li>Defining functions, parameters, return values</li>
+                        <li>Default & keyword arguments</li>
+                        <li>Lambda functions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail View for Assignment, Membership, Identity Operators -->
+        <div id="assignment-detail" class="detail-view">
+            <div class="detail-header">
+                <h2>Python Assignment, Membership & Identity Operators</h2>
+                <button class="back-button" onclick="hideDetailView()">
+                    <i class="fas fa-arrow-left"></i> Back to Topics
+                </button>
+            </div>
+
+            <h3>1. Assignment Operators</h3>
+            <p>Used to assign and update variables.</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example (x=5)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>=</td>
+                        <td>Assign value</td>
+                        <td>x = 5</td>
+                    </tr>
+                    <tr>
+                        <td>+=</td>
+                        <td>Add and assign</td>
+                        <td>x += 3 → 8</td>
+                    </tr>
+                    <tr>
+                        <td>-=</td>
+                        <td>Subtract and assign</td>
+                        <td>x -= 2 → 6</td>
+                    </tr>
+                    <tr>
+                        <td>*=</td>
+                        <td>Multiply and assign</td>
+                        <td>x *= 2 → 10</td>
+                    </tr>
+                    <tr>
+                        <td>/=</td>
+                        <td>Divide and assign (float)</td>
+                        <td>x /= 2 → 5.0</td>
+                    </tr>
+                    <tr>
+                        <td>//=</td>
+                        <td>Floor divide and assign</td>
+                        <td>x //= 2 → 4</td>
+                    </tr>
+                    <tr>
+                        <td>%=</td>
+                        <td>Modulus and assign</td>
+                        <td>x %= 3 → 1</td>
+                    </tr>
+                    <tr>
+                        <td>**=</td>
+                        <td>Power and assign</td>
+                        <td>x **= 2 → 25</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                x = <span class="code-number">10</span><br>
+                x += <span class="code-number">5</span><br>
+                <span class="code-function">print</span>(x)&nbsp;&nbsp;<span class="code-comment"># 15</span>
+            </div>
+            <div class="code-output">
+                15
+            </div>
+
+            <h4>Example (Harder — loop with +=):</h4>
+            <div class="code-example correct">
+                total = <span class="code-number">0</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;total += i&nbsp;&nbsp;<span class="code-comment"># sum of numbers</span><br>
+                <span class="code-function">print</span>(total)&nbsp;&nbsp;<span class="code-comment"># 15</span>
+            </div>
+            <div class="code-output">
+                15
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Calculate factorial using *=</span><br>
+                n = <span class="code-number">5</span><br>
+                factorial = <span class="code-number">1</span><br>
+                <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, n+<span class="code-number">1</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;factorial *= i<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Factorial of {n} is {factorial}"</span>)<br><br>
+                
+                <span class="code-comment"># Convert temperature with multiple assignment</span><br>
+                celsius = <span class="code-number">25</span><br>
+                fahrenheit = celsius * <span class="code-number">9</span> / <span class="code-number">5</span> + <span class="code-number">32</span><br>
+                kelvin = celsius + <span class="code-number">273.15</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"{celsius}°C = {fahrenheit}°F = {kelvin}K"</span>)<br><br>
+                
+                <span class="code-comment"># Calculate compound interest with **=</span><br>
+                principal = <span class="code-number">1000</span><br>
+                rate = <span class="code-number">0.05</span><br>
+                years = <span class="code-number">5</span><br>
+                <span class="code-keyword">for</span> year <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">1</span>, years+<span class="code-number">1</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;principal *= (<span class="code-number">1</span> + rate)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">f"Year {year}: ${principal:.2f}"</span>)<br><br>
+                
+                <span class="code-comment"># String manipulation with +=</span><br>
+                message = <span class="code-string">"Hello"</span><br>
+                message += <span class="code-string">" "</span><br>
+                message += <span class="code-string">"World"</span><br>
+                message += <span class="code-string">"!"</span><br>
+                <span class="code-function">print</span>(message)
+            </div>
+            <div class="code-output">
+                Factorial of 5 is 120
+                25°C = 77.0°F = 298.15K
+                Year 1: $1050.00
+                Year 2: $1102.50
+                Year 3: $1157.62
+                Year 4: $1215.51
+                Year 5: $1276.28
+                Hello World!
+            </div>
+
+            <h3>2. Membership Operators</h3>
+            <p>Used to check if a value exists in a sequence (str, list, tuple, set, dict keys).</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>in</td>
+                        <td>True if value exists</td>
+                    </tr>
+                    <tr>
+                        <td>not in</td>
+                        <td>True if value does not exist</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                fruits = [<span class="code-string">"apple"</span>, <span class="code-string">"banana"</span>, <span class="code-string">"cherry"</span>]<br>
+                <span class="code-function">print</span>(<span class="code-string">"apple"</span> <span class="code-keyword">in</span> fruits)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># True</span><br>
+                <span class="code-function">print</span>(<span class="code-string">"mango"</span> <span class="code-keyword">not in</span> fruits)&nbsp;&nbsp;<span class="code-comment"># True</span>
+            </div>
+            <div class="code-output">
+                True
+                True
+            </div>
+
+            <h4>Example (Harder — dictionary keys & values):</h4>
+            <div class="code-example correct">
+                person = {<span class="code-string">"name"</span>: <span class="code-string">"Harish"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>}<br>
+                <span class="code-function">print</span>(<span class="code-string">"name"</span> <span class="code-keyword">in</span> person)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># True (checks keys)</span><br>
+                <span class="code-function">print</span>(<span class="code-string">"Harish"</span> <span class="code-keyword">in</span> person.values())&nbsp;&nbsp;<span class="code-comment"># True</span>
+            </div>
+            <div class="code-output">
+                True
+                True
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Check if a string contains vowels</span><br>
+                text = <span class="code-string">"Hello Python"</span><br>
+                vowels = <span class="code-string">"aeiouAEIOU"</span><br>
+                has_vowels = <span class="code-keyword">any</span>(char <span class="code-keyword">in</span> vowels <span class="code-keyword">for</span> char <span class="code-keyword">in</span> text)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"'{text}' contains vowels: {has_vowels}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if all required fields are in a form submission</span><br>
+                form_data = {<span class="code-string">"name"</span>: <span class="code-string">"John"</span>, <span class="code-string">"email"</span>: <span class="code-string">"john@example.com"</span>, <span class="code-string">"age"</span>: <span class="code-number">30</span>}<br>
+                required_fields = [<span class="code-string">"name"</span>, <span class="code-string">"email"</span>, <span class="code-string">"phone"</span>]<br>
+                missing_fields = [field <span class="code-keyword">for</span> field <span class="code-keyword">in</span> required_fields <span class="code-keyword">if</span> field <span class="code-keyword">not in</span> form_data]<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Missing fields: {missing_fields}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if a number is prime</span><br>
+                num = <span class="code-number">17</span><br>
+                is_prime = num > <span class="code-number">1</span> <span class="code-keyword">and</span> <span class="code-keyword">all</span>(num % i != <span class="code-number">0</span> <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">2</span>, int(num**<span class="code-number">0.5</span>) + <span class="code-number">1</span>))<br>
+                <span class="code-function">print</span>(<span class="code-string">f"{num} is prime: {is_prime}"</span>)<br><br>
+                
+                <span class="code-comment"># Validate password strength</span><br>
+                password = <span class="code-string">"Secure123!"</span><br>
+                has_upper = <span class="code-keyword">any</span>(c <span class="code-keyword">in</span> <span class="code-string">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span> <span class="code-keyword">for</span> c <span class="code-keyword">in</span> password)<br>
+                has_lower = <span class="code-keyword">any</span>(c <span class="code-keyword">in</span> <span class="code-string">"abcdefghijklmnopqrstuvwxyz"</span> <span class="code-keyword">for</span> c <span class="code-keyword">in</span> password)<br>
+                has_digit = <span class="code-keyword">any</span>(c <span class="code-keyword">in</span> <span class="code-string">"0123456789"</span> <span class="code-keyword">for</span> c <span class="code-keyword">in</span> password)<br>
+                has_special = <span class="code-keyword">any</span>(c <span class="code-keyword">in</span> <span class="code-string">"!@#$%^&*()"</span> <span class="code-keyword">for</span> c <span class="code-keyword">in</span> password)<br>
+                is_strong = <span class="code-keyword">len</span>(password) >= <span class="code-number">8</span> <span class="code-keyword">and</span> has_upper <span class="code-keyword">and</span> has_lower <span class="code-keyword">and</span> has_digit <span class="code-keyword">and</span> has_special<br>
+                <span class="code-function">print</span>(<span class="code-string">f"Password is strong: {is_strong}"</span>)
+            </div>
+            <div class="code-output">
+                'Hello Python' contains vowels: True
+                Missing fields: ['phone']
+                17 is prime: True
+                Password is strong: True
+            </div>
+
+            <h3>3. Identity Operators</h3>
+            <p>Used to compare memory location (not value).</p>
+            
+            <table class="operator-table">
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>is</td>
+                        <td>True if both variables reference same object</td>
+                    </tr>
+                    <tr>
+                        <td>is not</td>
+                        <td>True if different objects</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Example (Easy):</h4>
+            <div class="code-example correct">
+                a = [<span class="code-number">1</span>, <span class="code-number">2</span>]<br>
+                b = a<br>
+                <span class="code-function">print</span>(a <span class="code-keyword">is</span> b)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># True (same object)</span><br>
+                <span class="code-function">print</span>(a <span class="code-keyword">is not</span> b)&nbsp;&nbsp;<span class="code-comment"># False</span>
+            </div>
+            <div class="code-output">
+                True
+                False
+            </div>
+
+            <h4>Example (Harder — different objects with same value):</h4>
+            <div class="code-example correct">
+                x = [<span class="code-number">1</span>, <span class="code-number">2</span>]<br>
+                y = [<span class="code-number">1</span>, <span class="code-number">2</span>]<br>
+                <span class="code-function">print</span>(x == y)&nbsp;&nbsp;<span class="code-comment"># True (values equal)</span><br>
+                <span class="code-function">print</span>(x <span class="code-keyword">is</span> y)&nbsp;&nbsp;<span class="code-comment"># False (different objects in memory)</span><br><br>
+                
+                <span class="code-comment"># Small integers may be same object due to optimization</span><br>
+                a = <span class="code-number">100</span><br>
+                b = <span class="code-number">100</span><br>
+                <span class="code-function">print</span>(a <span class="code-keyword">is</span> b)&nbsp;&nbsp;<span class="code-comment"># True (in CPython)</span>
+            </div>
+            <div class="code-output">
+                True
+                False
+                True
+            </div>
+
+            <h4>Additional Complex Examples:</h4>
+            <div class="code-example correct">
+                <span class="code-comment"># Check if two variables reference the same object</span><br>
+                list1 = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>]<br>
+                list2 = list1&nbsp;&nbsp;<span class="code-comment"># Reference to the same object</span><br>
+                list3 = list1.copy()&nbsp;&nbsp;<span class="code-comment"># Different object</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"list1 is list2: {list1 is list2}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"list1 is list3: {list1 is list3}"</span>)<br><br>
+                
+                <span class="code-comment"># Check for None using identity operator (recommended)</span><br>
+                value = <span class="code-keyword">None</span><br>
+                <span class="code-keyword">if</span> value <span class="code-keyword">is</span> <span class="code-keyword">None</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Value is None"</span>)<br>
+                <span class="code-keyword">else</span>:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"Value is not None"</span>)<br><br>
+                
+                <span class="code-comment"># String interning example</span><br>
+                str1 = <span class="code-string">"hello"</span><br>
+                str2 = <span class="code-string">"hello"</span><br>
+                str3 = <span class="code-string">"hell"</span> + <span class="code-string">"o"</span><br>
+                str4 = <span class="code-string">"h"</span> + <span class="code-string">"e"</span> + <span class="code-string">"l"</span> + <span class="code-string">"l"</span> + <span class="code-string">"o"</span><br>
+                long_str1 = <span class="code-string">"hello world"</span><br>
+                long_str2 = <span class="code-string">"hello world"</span><br>
+                <span class="code-function">print</span>(<span class="code-string">f"str1 is str2: {str1 is str2}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"str1 is str3: {str1 is str3}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"str1 is str4: {str1 is str4}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"long_str1 is long_str2: {long_str1 is long_str2}"</span>)<br><br>
+                
+                <span class="code-comment"># Check if a function returns a new object or the same</span><br>
+                original = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>]<br>
+                reversed_list = <span class="code-function">list</span>(<span class="code-function">reversed</span>(original))<br>
+                sorted_list = <span class="code-function">sorted</span>(original)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"original is reversed_list: {original is reversed_list}"</span>)<br>
+                <span class="code-function">print</span>(<span class="code-string">f"original is sorted_list: {original is sorted_list}"</span>)
+            </div>
+            <div class="code-output">
+                list1 is list2: True
+                list1 is list3: False
+                Value is None
+                str1 is str2: True
+                str1 is str3: True
+                str1 is str4: True
+                long_str1 is long_str2: True
+                original is reversed_list: False
+                original is sorted_list: False
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>Python Trainer</h3>
+            <p>Comprehensive Python learning resources for developers</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>Contact: trainer@pythonlearning.com</p>
+            <p>&copy; 2023 Python Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Highlight current section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Show detail view when a topic card is clicked
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const topic = this.getAttribute('data-topic');
+                
+                // Show assignment operators details
+                if (topic === 'assignment') {
+                    document.getElementById('assignment-detail').classList.add('active');
+                    window.scrollTo({
+                        top: document.getElementById('assignment-detail').offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hide detail view
+        function hideDetailView() {
+            document.getElementById('assignment-detail').classList.remove('active');
+            window.scrollTo({
+                top: document.getElementById('basics').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
